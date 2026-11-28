@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf1e4">
+<title>연주님 비서실</title>
+<meta name="description" content="연주님 비서실 — 클레이 미니어처 오피스 대시보드">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="연주님 비서실">
+<meta property="og:description" content="클레이 미니어처 오피스로 보는 오늘의 비서실 — 방을 누르면 비서들의 역할과 처리 내역이 나옵니다.">
+<meta property="og:image" content="assets/office.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+  :root{
+    --cream:#faf1e4;
+    --cream-2:#fff8ee;
+    --card:#fffdf8;
+    --line:#ecdcc4;
+    --line-soft:#f4e6d3;
+    --brown:#8b5a2b;
+    --brown-deep:#6d431f;
+    --brown-soft:#b98b5e;
+    --tan:#eadbc4;
+    --ink:#463323;
+    --ink-soft:#7d6a55;
+    --ink-mute:#a08d78;
+    --green:#2fb981;
+    --green-bg:#e8f7ef;
+    --amber:#d98b26;
+    --amber-bg:#fdf2e0;
+    --blue:#3f7fbf;
+    --blue-bg:#eaf2fb;
+    --shadow-sm:0 2px 6px rgba(120,84,44,.08);
+    --shadow:0 10px 26px rgba(120,84,44,.12);
+    --shadow-lg:0 18px 46px rgba(120,84,44,.18);
+    --r-lg:26px;
+    --r-md:18px;
+    --r-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:linear-gradient(180deg,#fdf6ea 0%,var(--cream) 32%,#f7ebd9 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    word-break:keep-all;
+  }
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit}
+
+  .app{max-width:1120px;margin:0 auto;padding-bottom:40px}
+
+  /* ── 상단 바 ── */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 16px 12px;
+    background:rgba(255,252,246,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-soft);
+    position:sticky;top:0;z-index:40;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .crest{
+    width:46px;height:46px;flex:0 0 46px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#fff6e3,#f6e3c4 70%,#efd6b1);
+    border:1.5px solid #f0d9b8;
+    display:grid;place-items:center;font-size:23px;
+    box-shadow:var(--shadow-sm);
+  }
+  .brand h1{
+    margin:0;font-size:19px;font-weight:800;letter-spacing:-.4px;
+    color:#3d2b1b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brand .sub{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft);font-weight:600}
+  .brand .sub .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,185,129,.15)}
+  .live{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;color:#1f7a54;
+    background:#e9f8f0;border:1px solid #cdeadb;
+    padding:6px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .live .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
+
+  /* ── 탭 ── */
+  .tabs{
+    display:flex;flex-wrap:wrap;gap:7px;
+    padding:12px 14px 10px;position:sticky;top:71px;z-index:35;
+    background:var(--cream);
+  }
+  @media(min-width:760px){
+    .tabs{justify-content:center;flex-wrap:nowrap;padding:12px 16px 6px}
+    .tab{flex:0 0 auto;min-width:0;padding:11px 20px;border-radius:13px}
+  }
+  .tab{
+    flex:1 1 29%;min-width:104px;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:11px 8px;border-radius:14px;border:1px solid transparent;
+    background:transparent;color:var(--ink-soft);font-weight:700;font-size:13.5px;
+    cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+    white-space:nowrap;
+  }
+  .tab .ico{font-size:15px;line-height:1}
+  .tab:hover{background:#f6e9d6;color:var(--brown-deep)}
+  .tab[aria-selected="true"]{
+    background:linear-gradient(180deg,#96612f,var(--brown));color:#fff;
+    border-color:#7d4f24;box-shadow:0 6px 16px rgba(139,90,43,.28);
+  }
+  .tab:focus-visible{outline:2px solid var(--brown-soft);outline-offset:2px}
+
+  main{padding:6px 14px 0}
+  .panel{display:none;animation:fade .28s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ── 공통 카드 ── */
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r-lg);box-shadow:var(--shadow-sm);
+    padding:18px;margin-bottom:14px;
+  }
+  .card.flat{box-shadow:none}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;font-size:12px;font-weight:700;color:var(--brown);
+    box-shadow:var(--shadow-sm);
+  }
+  h2.title{margin:0;font-size:21px;font-weight:800;letter-spacing:-.5px;color:#3d2b1b}
+  p.desc{margin:0;color:var(--ink-soft);font-size:14px}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 12px}
+  .section-head h3{margin:0;font-size:15.5px;font-weight:800;color:#4a3524;letter-spacing:-.3px}
+  .section-head .hint{font-size:12px;color:var(--ink-mute);font-weight:600}
+
+  /* ── 히어로 ── */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 88% 8%,rgba(255,224,179,.85),transparent 60%),
+      linear-gradient(160deg,#fff6e6,#fdeacf 70%,#fbe2c2);
+    border:1px solid #f2dcc0;border-radius:var(--r-lg);
+    padding:20px 18px 18px;margin-bottom:14px;
+    box-shadow:0 8px 22px rgba(160,116,66,.12);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-38px;bottom:-52px;width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);
+  }
+  .hero h2{margin:10px 0 6px;font-size:27px;line-height:1.28;font-weight:800;letter-spacing:-1.1px;color:#3b2a1a}
+  .hero p{margin:0;color:#8a7359;font-size:14px;position:relative;z-index:1}
+
+  /* ── 칩 ── */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:12.5px;font-weight:700;color:#7a6550;
+    box-shadow:var(--shadow-sm);cursor:default;
+  }
+  .chip.sel{background:#fff;border-color:#e4cba6;color:var(--brown-deep);box-shadow:0 3px 10px rgba(180,130,70,.16)}
+  .chip.btn{cursor:pointer;transition:transform .15s ease}
+  .chip.btn:hover{transform:translateY(-1px)}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+  /* ── 오피스 맵 ── */
+  .map-grid{display:grid;gap:14px}
+  @media(min-width:900px){.map-grid{grid-template-columns:1.55fr .95fr;align-items:start}}
+  .map-frame{
+    position:relative;border-radius:var(--r-lg);overflow:hidden;
+    background:#fdf3e3;border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .map-frame img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+  .map-frame::after{
+    content:"";position:absolute;inset:0;border-radius:var(--r-lg);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -30px 40px -20px rgba(110,70,30,.18);
+    pointer-events:none;
+  }
+  .spot{
+    position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) scale(var(--s,1));
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    background:none;border:0;padding:0;cursor:pointer;z-index:5;
+    transition:transform .2s ease;
+  }
+  .spot:hover,.spot:focus-visible{transform:translate(-50%,-50%) scale(calc(var(--s,1) + .07));z-index:9}
+  .spot:focus-visible{outline:none}
+  .spot-avatar{
+    position:relative;width:clamp(38px,7.2vw,62px);aspect-ratio:1;border-radius:50%;
+    overflow:hidden;border:3px solid #fff;box-shadow:0 5px 14px rgba(90,58,24,.28);
+    background:#fdf3e3;
+  }
+  .spot-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .spot-status{
+    position:absolute;right:-1px;bottom:0;width:12px;height:12px;border-radius:50%;
+    border:2.5px solid #fff;background:var(--green);
+  }
+  .spot-status.idle{background:#cbb79c}
+  .spot-label{
+    display:inline-flex;align-items:center;gap:4px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:3px 9px;font-size:clamp(9.5px,1.9vw,12px);font-weight:800;color:#5a4130;
+    box-shadow:0 3px 8px rgba(120,84,44,.16);white-space:nowrap;
+  }
+  .spot.on .spot-label{background:var(--brown);color:#fff;border-color:#7d4f24}
+  .spot.on .spot-avatar{border-color:#fff6e6;box-shadow:0 0 0 3px rgba(139,90,43,.35),0 6px 16px rgba(90,58,24,.3)}
+  .lounge-tag{
+    position:absolute;left:24%;top:77%;transform:translate(-50%,-50%);
+    background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;
+    padding:3px 10px;font-size:clamp(9px,1.8vw,11.5px);font-weight:700;color:#8a7359;
+    box-shadow:var(--shadow-sm);pointer-events:none;
+  }
+  body.move .spot-avatar{animation:bob 3.6s ease-in-out infinite}
+  body.move .spot:nth-child(2) .spot-avatar{animation-delay:.5s}
+  body.move .spot:nth-child(3) .spot-avatar{animation-delay:1s}
+  body.move .spot:nth-child(4) .spot-avatar{animation-delay:1.5s}
+  body.move .spot:nth-child(5) .spot-avatar{animation-delay:2s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @media(prefers-reduced-motion:reduce){
+    body.move .spot-avatar{animation:none}
+    .live .dot{animation:none}
+    .panel{animation:none}
+  }
+
+  .room-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .room-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:8px 11px;font-size:12.5px;font-weight:700;color:#6b5238;
+    box-shadow:var(--shadow-sm);cursor:pointer;transition:background .16s ease,border-color .16s ease;
+  }
+  .room-btn:hover{background:#fdf3e4;border-color:#e2c8a2}
+  .room-btn[aria-pressed="true"]{background:#f7e8d2;border-color:#dcbe92;color:var(--brown-deep)}
+
+  /* ── 상세 패널 ── */
+  .detail{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:16px;margin-top:14px}
+  @media(min-width:900px){.detail{margin-top:0;position:sticky;top:132px}}
+  .detail .empty{display:flex;flex-direction:column;gap:8px;color:var(--ink-soft);font-size:13.5px}
+  .detail .empty strong{color:#4a3524;font-size:14.5px}
+  .d-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .d-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 5px 14px rgba(90,58,24,.22);background:#fdf3e3}
+  .d-avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .d-name{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:800;color:#3d2b1b}
+  .d-room{font-size:12px;color:var(--ink-mute);font-weight:700}
+  .pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 9px;font-size:11.5px;font-weight:800}
+  .pill.on{background:var(--green-bg);color:#1f7a54}
+  .pill.done{background:var(--blue-bg);color:#2f6599}
+  .pill.idle{background:var(--amber-bg);color:#a86b15}
+  .d-role{font-size:13px;font-weight:800;color:var(--brown);margin:0 0 6px}
+  .d-sum{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft)}
+  .mini-title{font-size:12px;font-weight:800;letter-spacing:.02em;color:#8a7359;margin:14px 0 7px;display:flex;align-items:center;gap:6px}
+  .mini-title::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+  ul.now{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  ul.now li{display:flex;gap:8px;font-size:13px;color:#5c4835}
+  ul.now li .b{color:var(--brown-soft);flex:0 0 auto}
+  .d-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin-top:6px}
+  #summaryStats{grid-template-columns:repeat(2,1fr);gap:9px}
+  @media(min-width:560px){#summaryStats{grid-template-columns:repeat(4,1fr)}}
+  #summaryStats .stat{padding:13px 10px}
+  #summaryStats .stat .v{font-size:18px}
+  .stat{background:#fdf6ea;border:1px solid var(--line-soft);border-radius:14px;padding:9px 10px;text-align:center}
+  .stat .v{font-size:15px;font-weight:800;color:#4a3524;line-height:1.25}
+  .stat .l{font-size:11px;color:var(--ink-mute);font-weight:700;margin-top:2px}
+  ul.recent{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  ul.recent li{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line-soft);font-size:12.8px;color:#5c4835}
+  ul.recent li:last-child{border-bottom:0}
+  ul.recent li time{flex:0 0 52px;color:var(--ink-mute);font-weight:800;font-variant-numeric:tabular-nums}
+  .d-close{
+    position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:#8a7359;font-size:14px;font-weight:800;
+    cursor:pointer;display:grid;place-items:center;
+  }
+  .d-close:hover{background:#f7ead7}
+
+  /* ── 리스트 카드 ── */
+  .stack{display:flex;flex-direction:column;gap:10px}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:14px 15px;box-shadow:var(--shadow-sm);
+  }
+  .item .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800;background:#f6e9d6;color:#8a5a2a}
+  .tag.blue{background:var(--blue-bg);color:#2f6599}
+  .tag.green{background:var(--green-bg);color:#1f7a54}
+  .tag.amber{background:var(--amber-bg);color:#a06a1c}
+  .item h4{margin:0;font-size:15px;font-weight:800;color:#42301f;letter-spacing:-.3px}
+  .item p{margin:0;font-size:13.2px;color:var(--ink-soft)}
+  .item .meta{font-size:11.5px;color:var(--ink-mute);font-weight:700}
+
+  /* ── 타임라인 ── */
+  .timeline{display:flex;flex-direction:column;gap:0}
+  .tl{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line-soft)}
+  .tl:last-child{border-bottom:0}
+  .tl .time{
+    font-size:12.5px;font-weight:800;color:#8a7359;font-variant-numeric:tabular-nums;
+    background:#fdf4e6;border:1px solid var(--line-soft);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;height:28px;
+  }
+  .tl.done .time{background:var(--green-bg);border-color:#cdeadb;color:#1f7a54}
+  .tl.wait .time{background:var(--amber-bg);border-color:#f2ddba;color:#a06a1c}
+  .tl .body{min-width:0}
+  .tl .body h4{margin:0 0 2px;font-size:14px;font-weight:800;color:#42301f;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .tl .body p{margin:0;font-size:12.6px;color:var(--ink-soft)}
+  .state{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px}
+  .state.done{background:var(--green-bg);color:#1f7a54}
+  .state.wait{background:var(--amber-bg);color:#a06a1c}
+  .state.soon{background:#f2ece3;color:#8a7359}
+
+  /* ── 채널 ── */
+  .channels{display:grid;gap:10px}
+  @media(min-width:720px){.channels{grid-template-columns:1fr 1fr}}
+  .ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:15px;box-shadow:var(--shadow-sm)}
+  .ch .ch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .ch .ch-name{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:#42301f}
+  .ch .ch-name .em{font-size:17px}
+  .ch .ch-sub{font-size:11.5px;color:var(--ink-mute);font-weight:700}
+  .rows{display:flex;flex-direction:column;gap:5px;margin:0 0 9px}
+  .row{display:flex;justify-content:space-between;gap:10px;font-size:12.6px}
+  .row .k{color:var(--ink-mute);font-weight:700;flex:0 0 auto}
+  .row .v{color:#4e3b28;font-weight:700;text-align:right}
+  .ch a{
+    display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;
+    color:var(--brown);text-decoration:none;background:#fdf3e4;border:1px solid var(--line-soft);
+    padding:6px 10px;border-radius:10px;
+  }
+  .ch a:hover{background:#f8e8d0}
+
+  /* ── 표 ── */
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line-soft)}
+  table{border-collapse:collapse;width:100%;min-width:440px;font-size:12.8px;background:#fffdf9}
+  @media(max-width:600px){
+    table{min-width:0;font-size:12.2px;table-layout:fixed}
+    th,td{padding:9px 8px}
+    th:nth-child(1),td:nth-child(1){width:30%}
+    th:nth-child(3),td:nth-child(3){width:24%}
+  }
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  th{background:#fdf4e6;color:#7c5a37;font-weight:800;font-size:12px;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td .who{font-weight:800;color:#42301f}
+  td .em{margin-right:4px}
+
+  /* ── 메모 ── */
+  .note{
+    display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:14px;box-shadow:var(--shadow-sm);
+  }
+  .note .mark{
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:15px;
+    background:#fdf1de;border:1px solid var(--line-soft);
+  }
+  .note .mark.red{background:#fdeeea;border-color:#f6d8d0}
+  .note .mark.blue{background:var(--blue-bg);border-color:#d5e5f6}
+  .note h4{margin:0 0 3px;font-size:14px;font-weight:800;color:#42301f;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .note p{margin:0;font-size:12.8px;color:var(--ink-soft)}
+  .note .meta{font-size:11px;color:var(--ink-mute);font-weight:700;margin-top:5px}
+
+  footer{
+    margin:22px 14px 0;padding-top:14px;border-top:1px solid var(--line-soft);
+    font-size:11.5px;color:var(--ink-mute);text-align:center;line-height:1.7;
+  }
+  footer code{background:#fdf4e6;border:1px solid var(--line-soft);border-radius:6px;padding:1px 5px;font-size:11px}
+
+  .notice{
+    display:none;margin:10px 0 0;padding:12px 14px;border-radius:14px;
+    background:#fdeeea;border:1px solid #f6d8d0;color:#9b3b2a;font-size:12.8px;font-weight:700;
+  }
+  .notice.show{display:block}
+  .skeleton{height:120px;border-radius:var(--r-md);background:linear-gradient(90deg,#fdf4e6,#f8ecda,#fdf4e6);background-size:200% 100%;animation:sh 1.4s linear infinite}
+  @keyframes sh{to{background-position:-200% 0}}
+</style>
+</head>
+<body class="move">
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="crest" aria-hidden="true">👑</div>
+      <div>
+        <h1 id="title">연주님 비서실</h1>
+        <div class="sub"><span class="dot" aria-hidden="true"></span><span id="subtitle">연주님 전용</span></div>
+      </div>
+    </div>
+    <div class="live"><span class="dot" aria-hidden="true"></span><span id="liveLabel">실시간 연결</span></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
+    <button class="tab" role="tab" id="tab-map" data-tab="map" aria-controls="panel-map" aria-selected="true"><span class="ico" aria-hidden="true">🗺️</span>오피스 맵</button>
+    <button class="tab" role="tab" id="tab-meeting" data-tab="meeting" aria-controls="panel-meeting" aria-selected="false"><span class="ico" aria-hidden="true">💬</span>회의실</button>
+    <button class="tab" role="tab" id="tab-work" data-tab="work" aria-controls="panel-work" aria-selected="false"><span class="ico" aria-hidden="true">📋</span>작업실</button>
+    <button class="tab" role="tab" id="tab-channels" data-tab="channels" aria-controls="panel-channels" aria-selected="false"><span class="ico" aria-hidden="true">📊</span>비서현황</button>
+    <button class="tab" role="tab" id="tab-limits" data-tab="limits" aria-controls="panel-limits" aria-selected="false"><span class="ico" aria-hidden="true">⚡</span>AI한도</button>
+    <button class="tab" role="tab" id="tab-notes" data-tab="notes" aria-controls="panel-notes" aria-selected="false"><span class="ico" aria-hidden="true">📝</span>메모</button>
+  </nav>
+
+  <main>
+    <!-- 오피스 맵 -->
+    <section class="panel active" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
+      <div class="hero">
+        <span class="eyebrow" id="heroBadge">👑 연주님 비서실 본부</span>
+        <h2 id="heroTitle">사장님, 비서 4명이 대기 중이에요</h2>
+        <p id="heroDesc">방을 눌러 들어가 보세요. 방마다 비서들이 일하고 있어요.</p>
+      </div>
+
+      <div class="chips">
+        <span class="chip sel">🧸 클레이</span>
+        <button class="chip btn" id="motionBtn" type="button" aria-pressed="true">✨ 움직임 ON</button>
+        <span class="chip"><span class="dot" aria-hidden="true"></span><span id="roomsLabel">방 4개 가동</span></span>
+        <span class="chip">👥 <span id="agentsLabel">ON 4명</span></span>
+      </div>
+
+      <div class="map-grid">
+        <div>
+          <div class="map-frame" id="mapFrame">
+            <img id="officeImg" src="assets/office.jpg" alt="클레이 미니어처 오피스 맵 — 지휘실, 조사실, 대본실, 자동 발행실" width="1200" height="800">
+            <span class="lounge-tag">☕ 라운지</span>
+          </div>
+          <div class="room-list" id="roomList" aria-label="방 목록"></div>
+        </div>
+
+        <div class="detail" id="detail" aria-live="polite">
+          <div class="empty">
+            <strong>방을 하나 골라 주세요</strong>
+            <span>지도 위 캐릭터나 아래 방 이름을 누르면 그 방의 역할과 오늘 처리한 일이 나와요.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="section-head"><h3>오늘의 한눈에 요약</h3><span class="hint" id="summaryHint"></span></div>
+        <div class="d-stats" id="summaryStats"></div>
+      </div>
+      <div class="notice" id="notice">status.json을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>
+    </section>
+
+    <!-- 회의실 -->
+    <section class="panel" id="panel-meeting" role="tabpanel" aria-labelledby="tab-meeting">
+      <div class="section-head"><h3>최근 협업 결정사항</h3><span class="hint">정한 규칙은 그대로 루틴에 적용돼요</span></div>
+      <div class="stack" id="meetings"></div>
+    </section>
+
+    <!-- 작업실 -->
+    <section class="panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+      <div class="section-head"><h3>진행 중 · 예약 루틴</h3><span class="hint" id="workHint"></span></div>
+      <div class="card flat"><div class="timeline" id="timeline"></div></div>
+    </section>
+
+    <!-- 비서현황 -->
+    <section class="panel" id="panel-channels" role="tabpanel" aria-labelledby="tab-channels">
+      <div class="section-head"><h3>채널별 최근 발행 · 성과</h3><span class="hint" id="channelHint"></span></div>
+      <div class="channels" id="channels"></div>
+    </section>
+
+    <!-- AI한도 -->
+    <section class="panel" id="panel-limits" role="tabpanel" aria-labelledby="tab-limits">
+      <div class="section-head"><h3>사용량 관리 원칙</h3><span class="hint" id="limitsHint"></span></div>
+      <div class="stack" id="limitCards"></div>
+      <div class="card" style="margin-top:12px">
+        <div class="section-head"><h3>에이전트별 분담</h3></div>
+        <div class="table-wrap"><table id="limitsTable"></table></div>
+      </div>
+    </section>
+
+    <!-- 메모 -->
+    <section class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
+      <div class="section-head"><h3>확인 · 대기 안건</h3><span class="hint" id="notesHint"></span></div>
+      <div class="stack" id="notes"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="updated">불러오는 중…</div>
+    <div><code>status.json</code> 하나만 갱신하면 이 화면이 통째로 바뀝니다.</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var state = { data: null, tab: "map", zone: null, motion: true };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  /* ── 탭 ── */
+  function setTab(name, push) {
+    var buttons = document.querySelectorAll(".tab");
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.dataset.tab === name;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    }
+    var panels = document.querySelectorAll(".panel");
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].classList.toggle("active", panels[j].id === "panel-" + name);
+    }
+    state.tab = name;
+    if (push && history.replaceState) history.replaceState(null, "", "#" + name);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function bindTabs() {
+    var buttons = document.querySelectorAll(".tab");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function () { setTab(this.dataset.tab, true); });
+      buttons[i].addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var list = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+        var idx = list.indexOf(this);
+        var next = e.key === "ArrowRight" ? (idx + 1) % list.length : (idx - 1 + list.length) % list.length;
+        list[next].focus();
+        setTab(list[next].dataset.tab, true);
+      });
+    }
+  }
+
+  /* ── 오피스 맵 ── */
+  function renderMap(d) {
+    var frame = $("mapFrame");
+    var rooms = $("roomList");
+    var old = frame.querySelectorAll(".spot");
+    for (var i = 0; i < old.length; i++) old[i].remove();
+    rooms.innerHTML = "";
+
+    (d.zones || []).forEach(function (z) {
+      var b = el("button", "spot" + (state.zone === z.id ? " on" : ""));
+      b.type = "button";
+      b.style.setProperty("--x", z.hotspot.x + "%");
+      b.style.setProperty("--y", z.hotspot.y + "%");
+      b.dataset.zone = z.id;
+      b.setAttribute("aria-label", z.room + " — " + z.name + " (" + z.status + ")");
+      b.innerHTML =
+        '<span class="spot-avatar">' +
+          '<img src="' + esc(z.avatar) + '" alt="' + esc(z.name) + ' 캐릭터" loading="lazy">' +
+          '<span class="spot-status ' + (z.tone === "idle" ? "idle" : "") + '"></span>' +
+        "</span>" +
+        '<span class="spot-label">' + esc(z.emoji) + " " + esc(z.room) + "</span>";
+      b.addEventListener("click", function () { selectZone(z.id, true); });
+      frame.appendChild(b);
+
+      var rb = el("button", "room-btn", esc(z.emoji) + " " + esc(z.room) + " · " + esc(z.name));
+      rb.type = "button";
+      rb.dataset.zone = z.id;
+      rb.setAttribute("aria-pressed", state.zone === z.id ? "true" : "false");
+      rb.addEventListener("click", function () { selectZone(z.id, false); });
+      rooms.appendChild(rb);
+    });
+  }
+
+  function selectZone(id, scroll) {
+    state.zone = id;
+    var spots = document.querySelectorAll(".spot");
+    for (var i = 0; i < spots.length; i++) spots[i].classList.toggle("on", spots[i].dataset.zone === id);
+    var rbs = document.querySelectorAll(".room-btn");
+    for (var j = 0; j < rbs.length; j++) rbs[j].setAttribute("aria-pressed", rbs[j].dataset.zone === id ? "true" : "false");
+    renderDetail();
+    if (scroll && window.innerWidth < 900) {
+      var d = $("detail");
+      d.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function renderDetail() {
+    var box = $("detail");
+    var z = null;
+    if (state.data && state.zone) {
+      z = (state.data.zones || []).filter(function (x) { return x.id === state.zone; })[0] || null;
+    }
+    if (!z) {
+      box.innerHTML =
+        '<div class="empty"><strong>방을 하나 골라 주세요</strong>' +
+        "<span>지도 위 캐릭터나 아래 방 이름을 누르면 그 방의 역할과 오늘 처리한 일이 나와요.</span></div>";
+      return;
+    }
+    var now = (z.now || []).map(function (t) { return '<li><span class="b">•</span><span>' + esc(t) + "</span></li>"; }).join("");
+    var stats = (z.stats || []).map(function (s) {
+      return '<div class="stat"><div class="v">' + esc(s.value) + '</div><div class="l">' + esc(s.label) + "</div></div>";
+    }).join("");
+    var recent = (z.recent || []).map(function (r) {
+      return "<li><time>" + esc(r.time) + "</time><span>" + esc(r.text) + "</span></li>";
+    }).join("");
+    box.innerHTML =
+      '<button class="d-close" type="button" aria-label="닫기">✕</button>' +
+      '<div class="d-head">' +
+        '<span class="d-avatar"><img src="' + esc(z.avatar) + '" alt="' + esc(z.name) + '"></span>' +
+        "<div><div class=\"d-name\">" + esc(z.name) + ' <span class="pill ' + esc(z.tone) + '">' + esc(z.status) + "</span></div>" +
+        '<div class="d-room">' + esc(z.emoji) + " " + esc(z.room) + "</div></div>" +
+      "</div>" +
+      '<p class="d-role">' + esc(z.role) + "</p>" +
+      '<p class="d-sum">' + esc(z.summary) + "</p>" +
+      (now ? '<div class="mini-title">지금 하는 일</div><ul class="now">' + now + "</ul>" : "") +
+      (stats ? '<div class="d-stats">' + stats + "</div>" : "") +
+      (recent ? '<div class="mini-title">최근 처리 내역</div><ul class="recent">' + recent + "</ul>" : "");
+    var close = box.querySelector(".d-close");
+    if (close) close.addEventListener("click", function () {
+      state.zone = null;
+      renderMap(state.data);
+      renderDetail();
+    });
+  }
+
+  /* ── 회의실 ── */
+  function renderMeetings(d) {
+    var box = $("meetings");
+    box.innerHTML = "";
+    (d.meetings || []).forEach(function (m) {
+      var n = el("article", "item");
+      n.innerHTML =
+        '<div class="top"><span class="tag ' + esc(m.tone || "") + '">' + esc(m.tag) + "</span>" +
+        '<span class="meta">' + esc(m.date || "") + "</span></div>" +
+        "<h4>" + esc(m.title) + "</h4><p>" + esc(m.body) + "</p>";
+      box.appendChild(n);
+    });
+  }
+
+  /* ── 작업실 ── */
+  function renderTimeline(d) {
+    var box = $("timeline");
+    box.innerHTML = "";
+    (d.routines || []).forEach(function (r) {
+      var row = el("div", "tl " + (r.state === "done" ? "done" : r.state === "wait" ? "wait" : ""));
+      var label = { done: "완료", wait: "대기", soon: "예정" }[r.state] || "예정";
+      row.innerHTML =
+        '<div class="time">' + esc(r.time) + "</div>" +
+        '<div class="body"><h4>' + esc(r.title) + '<span class="state ' + esc(r.state) + '">' + label + "</span></h4>" +
+        "<p>" + esc(r.detail) + "</p></div>";
+      box.appendChild(row);
+    });
+    $("workHint").textContent = d.workHint || "";
+  }
+
+  /* ── 비서현황 ── */
+  function renderChannels(d) {
+    var box = $("channels");
+    box.innerHTML = "";
+    (d.channels || []).forEach(function (c) {
+      var rows = (c.rows || []).map(function (r) {
+        return '<div class="row"><span class="k">' + esc(r.k) + '</span><span class="v">' + esc(r.v) + "</span></div>";
+      }).join("");
+      var link = c.link
+        ? '<a href="' + esc(c.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(c.link.label) + " ↗</a>"
+        : "";
+      var n = el("article", "ch");
+      n.innerHTML =
+        '<div class="ch-head"><div class="ch-name"><span class="em">' + esc(c.emoji) + "</span>" + esc(c.name) + "</div>" +
+        '<span class="ch-sub">' + esc(c.sub || "") + "</span></div>" +
+        '<div class="rows">' + rows + "</div>" + link;
+      box.appendChild(n);
+    });
+    $("channelHint").textContent = d.channelHint || "";
+  }
+
+  /* ── AI한도 ── */
+  function renderLimits(d) {
+    var cards = $("limitCards");
+    cards.innerHTML = "";
+    (d.limits.cards || []).forEach(function (c) {
+      var n = el("article", "item");
+      n.innerHTML = '<div class="top"><span class="tag ' + esc(c.tone || "") + '">' + esc(c.tag) + "</span></div>" +
+        "<h4>" + esc(c.title) + "</h4><p>" + esc(c.body) + "</p>";
+      cards.appendChild(n);
+    });
+    var tb = $("limitsTable");
+    var head = (d.limits.columns || []).map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("");
+    var body = (d.limits.agents || []).map(function (a) {
+      return "<tr><td><span class=\"em\">" + esc(a.emoji) + '</span><span class="who">' + esc(a.name) + "</span></td>" +
+        "<td>" + esc(a.role) + "</td><td>" + esc(a.account) + "</td></tr>";
+    }).join("");
+    tb.innerHTML = "<thead><tr>" + head + "</tr></thead><tbody>" + body + "</tbody>";
+    $("limitsHint").textContent = d.limits.hint || "";
+  }
+
+  /* ── 메모 ── */
+  function renderNotes(d) {
+    var box = $("notes");
+    box.innerHTML = "";
+    (d.notes || []).forEach(function (n0) {
+      var n = el("article", "note");
+      n.innerHTML =
+        '<div class="mark ' + esc(n0.mark || "") + '">' + esc(n0.emoji || "📌") + "</div>" +
+        "<div><h4>" + esc(n0.title) + '<span class="tag ' + esc(n0.tone || "") + '">' + esc(n0.tag) + "</span></h4>" +
+        "<p>" + esc(n0.body) + "</p>" + (n0.meta ? '<div class="meta">' + esc(n0.meta) + "</div>" : "") + "</div>";
+      box.appendChild(n);
+    });
+    $("notesHint").textContent = d.notesHint || "";
+  }
+
+  /* ── 요약 · 헤더 ── */
+  function renderMeta(d) {
+    $("title").textContent = d.meta.title;
+    $("subtitle").textContent = d.meta.subtitle;
+    $("liveLabel").textContent = d.meta.liveLabel;
+    document.title = d.meta.title;
+    $("heroBadge").textContent = d.meta.badge;
+    $("heroTitle").textContent = d.meta.heroTitle;
+    $("heroDesc").textContent = d.meta.heroDesc;
+    $("roomsLabel").textContent = d.meta.roomsLabel;
+    $("agentsLabel").textContent = d.meta.agentsLabel;
+    var st = $("summaryStats");
+    st.innerHTML = (d.summary || []).map(function (s) {
+      return '<div class="stat"><div class="v">' + esc(s.value) + '</div><div class="l">' + esc(s.label) + "</div></div>";
+    }).join("");
+    $("summaryHint").textContent = d.meta.summaryHint || "";
+    $("updated").textContent = d.meta.updatedLabel + " 기준 · " + (d.meta.note || "");
+  }
+
+  function renderAll(d) {
+    renderMeta(d);
+    renderMap(d);
+    renderDetail();
+    renderMeetings(d);
+    renderTimeline(d);
+    renderChannels(d);
+    renderLimits(d);
+    renderNotes(d);
+  }
+
+  /* ── 움직임 토글 ── */
+  function bindMotion() {
+    var btn = $("motionBtn");
+    btn.addEventListener("click", function () {
+      state.motion = !state.motion;
+      document.body.classList.toggle("move", state.motion);
+      btn.setAttribute("aria-pressed", state.motion ? "true" : "false");
+      btn.textContent = state.motion ? "✨ 움직임 ON" : "💤 움직임 OFF";
+    });
+  }
+
+  /* ── 시작 ── */
+  function boot() {
+    bindTabs();
+    bindMotion();
+    var start = (location.hash || "").replace("#", "");
+    if (["map", "meeting", "work", "channels", "limits", "notes"].indexOf(start) >= 0) setTab(start, false);
+
+    fetch("./status.json?t=" + Date.now())
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        state.data = d;
+        renderAll(d);
+        $("notice").classList.remove("show");
+      })
+      .catch(function (err) {
+        $("notice").classList.add("show");
+        $("updated").textContent = "status.json을 불러오지 못했어요 (" + err.message + ")";
+        console.warn("연주님 비서실: status.json 로드 실패", err);
+      });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
