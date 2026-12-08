@@ -4,8 +4,8 @@
 피클(지휘실) · 뮤즈(조사실) · 클로드(대본실) · 깃허브(발행실) 네 방을 누르면
 각 비서의 역할과 오늘 처리한 일이 카드로 나옵니다.
 
-- **라이브**: https://cliche0801.github.io/yeonzoo-office/
-- **저장소**: https://github.com/cliche0801/yeonzoo-office
+- **라이브**: https://cliche0801.github.io/yeonjoo-office/
+- **저장소**: https://github.com/cliche0801/yeonjoo-office
 
 ## 구성
 
