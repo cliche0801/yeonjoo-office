@@ -215,17 +215,46 @@
     padding:3px 10px;font-size:clamp(9px,1.8vw,11.5px);font-weight:700;color:#8a7359;
     box-shadow:var(--shadow-sm);pointer-events:none;
   }
-  body.move .spot-avatar{animation:bob 3.6s ease-in-out infinite}
-  body.move .spot:nth-child(2) .spot-avatar{animation-delay:.5s}
-  body.move .spot:nth-child(3) .spot-avatar{animation-delay:1s}
-  body.move .spot:nth-child(4) .spot-avatar{animation-delay:1.5s}
-  body.move .spot:nth-child(5) .spot-avatar{animation-delay:2s}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  /* ── 움직임 ON / OFF : 켜면 뚜렷하게 통통 튀고, 끄면 완전히 멈춘다 ── */
+  body.move .spot-avatar{animation:bob 1.9s ease-in-out infinite,glow 1.9s ease-in-out infinite;will-change:transform}
+  body.move .spot:nth-child(2) .spot-avatar{animation-delay:.26s}
+  body.move .spot:nth-child(3) .spot-avatar{animation-delay:.52s}
+  body.move .spot:nth-child(4) .spot-avatar{animation-delay:.78s}
+  body.move .spot:nth-child(5) .spot-avatar{animation-delay:1.04s}
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}
+    25%{transform:translateY(-7px) rotate(0deg) scale(1.04)}
+    50%{transform:translateY(-11px) rotate(3deg) scale(1.08)}
+    75%{transform:translateY(-7px) rotate(0deg) scale(1.04)}
+  }
+  @keyframes glow{
+    0%,100%{filter:drop-shadow(0 2px 3px rgba(90,58,24,.22))}
+    50%{filter:drop-shadow(0 9px 12px rgba(176,124,64,.5))}
+  }
+  body:not(.move) .spot-avatar{animation:none !important;filter:grayscale(.6) brightness(.97)}
+  body:not(.move) .spot{opacity:.9}
+  body:not(.move) .spot-label::before{content:"\23F8\FE0E  ";font-size:.92em;opacity:.85}
+  body:not(.move) .spot.on .spot-avatar{filter:grayscale(.45) brightness(.98)}
   @media(prefers-reduced-motion:reduce){
     body.move .spot-avatar{animation:none}
     .live .dot{animation:none}
     .panel{animation:none}
   }
+
+  /* 지도 위 움직임 상태 표시 */
+  .motion-flag{
+    position:absolute;top:10px;right:10px;z-index:6;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;
+    background:rgba(255,255,255,.94);border:1px solid var(--line);color:#7a6550;
+    box-shadow:var(--shadow-sm);pointer-events:none;white-space:nowrap;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .motion-flag .led{width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
+  .motion-flag.on{background:rgba(228,247,236,.96);border-color:#a9dfc4;color:#1a7550}
+  .motion-flag.on .led{animation:pulse 1.3s ease-in-out infinite}
+  .motion-flag.off{background:rgba(236,231,223,.97);border-color:#d6c9b6;color:#6f6253}
+  .chip.btn.off{background:#ece5da;border-color:#d7c9b5;color:#6f6253;box-shadow:none}
 
   .room-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
   .room-btn{
@@ -419,6 +448,7 @@
           <div class="map-frame" id="mapFrame">
             <img id="officeImg" src="assets/office.jpg" alt="클레이 미니어처 오피스 맵 — 지휘실, 조사실, 대본실, 자동 발행실" width="1200" height="800">
             <span class="lounge-tag">☕ 라운지</span>
+            <span class="motion-flag on" id="motionFlag" aria-live="polite"><span class="led" aria-hidden="true"></span><span id="motionFlagText">캐릭터 활동 중</span></span>
           </div>
           <div class="room-list" id="roomList" aria-label="방 목록"></div>
         </div>
@@ -740,7 +770,14 @@
       state.motion = !state.motion;
       document.body.classList.toggle("move", state.motion);
       btn.setAttribute("aria-pressed", state.motion ? "true" : "false");
-      btn.textContent = state.motion ? "✨ 움직임 ON" : "💤 움직임 OFF";
+      btn.classList.toggle("off", !state.motion);
+      btn.textContent = state.motion ? "✨ 움직임 ON" : "⏸ 움직임 OFF";
+      var flag = $("motionFlag"), flagText = $("motionFlagText");
+      if (flag) {
+        flag.classList.toggle("on", state.motion);
+        flag.classList.toggle("off", !state.motion);
+        if (flagText) flagText.textContent = state.motion ? "캐릭터 활동 중" : "캐릭터 정지";
+      }
     });
   }
 
